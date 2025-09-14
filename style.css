@@ -1,0 +1,156 @@
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #f8f9fa;
+}
+
+.hero {
+  background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+  padding: 80px 0;
+  color: white;
+}
+
+.card {
+  border-radius: 12px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.card-body {
+  background-color: #343a40;
+  color: white;
+  border-radius: 12px;
+}
+
+.card-body h5 {
+  font-weight: bold;
+}
+
+.card-body p {
+  margin-bottom: 0.5rem;
+}
+
+footer {
+  background-color: #6c757d;
+  color: white;
+}
+
+/* Custom buttons */
+.btn-signup {
+  background-color: #007bff;
+  color: white;
+}
+
+.btn-login {
+  background-color: #28a745;
+  color: white;
+}
+
+.btn-mess {
+  background-color: #ffc107;
+  color: black;
+}
+
+.btn-laundry {
+  background-color: #6c757d;
+  color: white;
+}
+
+.btn-water {
+  background-color: #17a2b8;
+  color: white;
+}
+
+.btn-snack {
+  background-color: #fd7e14;
+  color: white;
+}
+
+.btn-tea {
+  background-color: #6610f2;
+  color: white;
+}
+
+.btn-addon {
+  background-color: #20c997;
+  color: white;
+}
+
+/* Hover effects for custom buttons */
+.btn-signup:hover {
+  background-color: #0056b3;
+  transform: scale(1.05);
+}
+
+.btn-login:hover {
+  background-color: #218838;
+  transform: scale(1.05);
+}
+
+.btn-mess:hover {
+  background-color: #e0a800;
+  transform: scale(1.05);
+}
+
+.btn-laundry:hover {
+  background-color: #5a6268;
+  transform: scale(1.05);
+}
+
+.btn-water:hover {
+  background-color: #138496;
+  transform: scale(1.05);
+}
+
+.btn-snack:hover {
+  background-color: #e8590c;
+  transform: scale(1.05);
+}
+
+.btn-tea:hover {
+  background-color: #520dc2;
+  transform: scale(1.05);
+}
+
+.btn-addon:hover {
+  background-color: #198754;
+  transform: scale(1.05);
+}
+
+/* Smooth transition */
+.btn {
+  transition: all 0.3s ease;
+}
+
+/* Base ripple button style */
+.btn-ripple {
+  position: relative;
+  overflow: hidden;
+  transition: background-color 0.3s ease;
+}
+
+/* Ripple effect */
+.btn-ripple::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  width: 100px;
+  height: 100px;
+  background: rgba(255, 255, 255, 0.4);
+  transform: scale(0);
+  animation: ripple 0.6s linear;
+  pointer-events: none;
+}
+
+/* Trigger ripple on click */
+.btn-ripple:active::after {
+  top: var(--ripple-y, 50%);
+  left: var(--ripple-x, 50%);
+  transform: scale(1);
+}
+
+/* Ripple animation */
+@keyframes ripple {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Light Snacks</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    body {
+      background: linear-gradient(to right, #f8f9fa, #e3f2fd);
+    }
+    .card {
+      border-radius: 16px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+    .btn-submit {
+      background-color: #28a745;
+      color: white;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="container mt-5">
+    <h2 class="text-center mb-4">🍪 Order Light Snacks</h2>
+
+    <!-- Snack Request Form -->
+    <form id="snackForm" class="card p-4">
+      <div class="mb-3">
+        <label class="form-label">Your Name</label>
+        <input type="text" class="form-control" name="name" required />
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Room Number</label>
+        <input type="text" class="form-control" name="room" required />
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Choose Snack</label>
+        <select class="form-select" name="snack" required>
+          <option value="Biscuits">Biscuits</option>
+          <option value="Chips">Chips</option>
+          <option value="Fruit">Fruit</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">If Other, specify:</label>
+        <input type="text" class="form-control" name="customSnack" placeholder="Optional" />
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Number of Packets</label>
+        <input type="number" class="form-control" name="packets" min="1" required />
+      </div>
+
+      <input type="hidden" name="service" value="snack" />
+      <button type="submit" class="btn btn-submit w-100">Submit Snack Request</button>
+    </form>
+
+    <!-- Response Message -->
+    <div id="response" class="mt-4 text-center"></div>
+
+    <!-- Status Display -->
+    <div class="mt-3 text-center">
+      <strong>Current Status:</strong> <span id="snackStatus">Loading...</span>
+    </div>
+  </div>
+
+  <script>
+    // Submit Snack Request
+    document.getElementById("snackForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const formData = new FormData(e.target);
+      const data = Object.fromEntries(formData.entries());
+
+      const snackType = data.snack === "Other" && data.customSnack
+        ? data.customSnack
+        : data.snack;
+
+      data.status = `Snack: ${snackType} (${data.packets} packets)`;
+
+      try {
+        const res = await fetch("http://localhost:3000/api/request", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data),
+        });
+
+        document.getElementById("response").textContent = res.ok
+          ? "✅ Snack Request Submitted!"
+          : "❌ Submission Failed";
+      } catch {
+        document.getElementById("response").textContent = "⚠️ Server Error";
+      }
+    });
+
+    // Fetch Latest Snack Status
+    async function fetchStatus() {
+      try {
+        const res = await fetch("http://localhost:3000/api/status?service=snack");
+        const data = await res.json();
+        document.getElementById("snackStatus").textContent = data.status || "No Request Yet";
+      } catch {
+        document.getElementById("snackStatus").textContent = "⚠️ Error";
+      }
+    }
+
+    fetchStatus();
+  </script>
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Campus Lounge Services</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f8f9fa;
+    }
+    .hero {
+      background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+      padding: 80px 0;
+      color: white;
+    }
+    .card-body {
+      background-color: #343a40;
+      color: white;
+      border-radius: 12px;
+    }
+    .btn-signup { background-color: #007bff; color: white; }
+    .btn-login { background-color: #28a745; color: white; }
+    .btn-mess { background-color: #ffc107; color: black; }
+    .btn-laundry { background-color: #6c757d; color: white; }
+    .btn-water { background-color: #17a2b8; color: white; }
+    .btn-snack { background-color: #fd7e14; color: white; }
+    .btn-tea { background-color: #6610f2; color: white; }
+    .btn-addon { background-color: #20c997; color: white; }
+    .btn:hover { transform: scale(1.05); transition: all 0.3s ease; }
+    footer { background-color: #6c757d; color: white; }
+    #creditLine {
+      font-style: italic;
+      font-size: 0.9rem;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-dark bg-dark px-3">
+    <a class="navbar-brand" href="#">🏠 Campus Lounge</a>
+    <span class="nav-link text-white" id="clock">--:--:--</span>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero text-center text-white">
+    <div class="container">
+      <h1 class="display-4" id="welcomeHeading">Welcome to Campus Lounge</h1>
+      <p class="lead">Your one-stop solution for daily student services</p>
+      <p id="creditLine"></p>
+      <div class="mt-4 d-flex justify-content-center gap-3">
+        <a href="register.html" class="btn btn-signup px-4">Sign Up</a>
+        <a href="login.html" class="btn btn-login px-4">Login</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Services Section -->
+  <main class="container mt-5">
+    <div class="row g-4">
+      <!-- Mess Service -->
+      <div class="col-md-6">
+        <div class="card">
+          <div class="card-body">
+            <h5 class="card-title">🍽️ Mess Service</h5>
+            <p>Cancel or reschedule your meal slot.</p>
+            <a href="mess.html" class="btn btn-mess btn-ripple">Manage Mess Slot</a>
+            <p><strong>Meal Status:</strong> <span id="messStatus">Loading...</span></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Laundry Service -->
+      <div class="col-md-6">
+        <div class="card">
+          <div class="card-body">
+            <h5 class="card-title">🧺 Laundry Service</h5>
+            <p>Weekly pickups, ironed returns, stain removal.</p>
+            <a href="laundry.html" class="btn btn-laundry btn-ripple">Book Laundry</a>
+            <p><strong>Status:</strong> <span id="laundryStatus">Loading...</span></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Water Refill -->
+      <div class="col-md-6">
+        <div class="card">
+          <div class="card-body">
+            <h5 class="card-title">💧 Water Refill</h5>
+            <p>Request a refill for your water container.</p>
+            <a href="water.html" class="btn btn-water btn-ripple">Request Refill</a>
+            <p><strong>Status:</strong> <span id="waterStatus">Loading...</span></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Light Snacks -->
+      <div class="col-md-6">
+        <div class="card">
+          <div class="card-body">
+            <h5 class="card-title">🍪 Light Snacks</h5>
+            <p>Order quick bites between meals.</p>
+            <a href="snack.html" class="btn btn-snack btn-ripple">Order Snacks</a>
+            <p><strong>Status:</strong> <span id="snackStatus">Loading...</span></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tea Service -->
+      <div class="col-md-6">
+        <div class="card">
+          <div class="card-body">
+            <h5 class="card-title">🍵 Tea Service</h5>
+            <p>Request a hot cup of tea delivered to your room.</p>
+            <a href="tea.html" class="btn btn-tea btn-ripple">Request Tea</a>
+            <p><strong>Status:</strong> <span id="teaStatus">Loading...</span></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Add-On Services -->
+      <div class="col-md-6">
+        <div class="card">
+          <div class="card-body">
+            <h5 class="card-title">➕ Add-On Services</h5>
+            <p>Special requests like pillows, chargers, etc.</p>
+            <a href="addon.html" class="btn btn-addon btn-ripple">Request Add-On</a>
+            <p><strong>Status:</strong> <span id="addonStatus">Loading...</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="text-center p-3 bg-secondary text-white mt-5">
+    © 2025 Campus Lounge
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    // Ripple effect
+    document.querySelectorAll('.btn-ripple').forEach(btn => {
+      btn.addEventListener('click', e => {
+        const rect = btn.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        btn.style.setProperty('--ripple-x', `${x}px`);
+        btn.style.setProperty('--ripple-y', `${y}px`);
+      });
+    });
+
+    // Clock
+    const updateClock = () => {
+      const now = new Date();
+      document.getElementById("clock").textContent = now.toLocaleTimeString();
+    };
+    setInterval(updateClock, 1000);
+
+    // Status fetch
+    const fetchStatus = async (id, service) => {
+      try {
+        const res = await fetch("http://localhost:3000/api/status?service=" + service);
+        const data = await res.json();
+        document.getElementById(id).textContent = data.status || "No Request Yet";
+      } catch {
+        document.getElementById(id).textContent = "⚠️ Error";
+      }
+    };
+
+    // Personalized Welcome
+    document.addEventListener("DOMContentLoaded", () => {
+      const username = prompt("Please enter your name:");
+      if (username) {
+        document.getElementById("welcomeHeading").textContent = `Welcome ${username} to Campus Lounge 🏡`;
+        document.getElementById("creditLine").textContent = "Made with ✨ by Shivam Kumar Kunwar";
+      }
+
+      updateClock();
+      fetchStatus("messStatus", "mess");
+      fetchStatus("laundryStatus", "laundry");
+      fetchStatus("waterStatus", "water");
+      fetchStatus("snackStatus", "snack");
+      fetchStatus("teaStatus", "tea");
+      fetchStatus("addonStatus", "addon");
+    });
+  </script>
+</body>
+</html>
